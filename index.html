@@ -114,7 +114,7 @@
         <div class="step">
             <p><span class="emoji">ℹ️</span> Учет своих МАВРО Вы можете вести самостоятельно. Как это делать, узнайте в "Правилах"
                 (в боте кнопка "Правила") или проконсультируйтесь с Вашим помощником-десятником 
-                (в боте используйте команду <a href="https://t.me/mmm_invite_bot?start=start">/start</a>).
+                (в боте используйте команду <a href="#" id="start-link">/start</a>).
             </p>
         </div>
 
@@ -156,6 +156,21 @@
                 document.documentElement.style.setProperty('--tg-theme-link-color', tg.linkColor);
                 document.documentElement.style.setProperty('--tg-theme-button-color', tg.buttonColor);
                 document.documentElement.style.setProperty('--tg-theme-button-text-color', tg.buttonTextColor);
+
+                // Обработчик для ссылки на /start
+                const startLink = document.getElementById('start-link');
+                if (startLink) {
+                    startLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        // Открываем бота и закрываем мини-приложение
+                        if (tg.openTelegramLink) {
+                            tg.openTelegramLink('https://t.me/mmm_invite_bot?start=start');
+                        } else {
+                            window.open('https://t.me/mmm_invite_bot?start=start', '_blank');
+                            tg.close();
+                        }
+                    });
+                }
             }
         });
     </script>
