@@ -155,14 +155,14 @@
                 tg.expand();
 
                 function applyTelegramTheme() {
-                    // Base colors
+                    // Базовые цвета
                     document.documentElement.style.setProperty('--tg-theme-bg-color', tg.backgroundColor);
                     document.documentElement.style.setProperty('--tg-theme-text-color', tg.textColor);
                     document.documentElement.style.setProperty('--tg-theme-link-color', tg.linkColor);
                     document.documentElement.style.setProperty('--tg-theme-button-color', tg.buttonColor);
                     document.documentElement.style.setProperty('--tg-theme-button-text-color', tg.buttonTextColor);
 
-                    // Prefer explicit themeParams when available to avoid incorrect colors in dark mode
+                    // При наличии используем явные themeParams, чтобы избежать неверных цветов в темной теме
                     const p = tg.themeParams || {};
                     if (p.bg_color) document.documentElement.style.setProperty('--tg-theme-bg-color', p.bg_color);
                     if (p.text_color) document.documentElement.style.setProperty('--tg-theme-text-color', p.text_color);
@@ -177,9 +177,7 @@
                 }
 
                 applyTelegramTheme();
-                if (tg.onEvent) {
-                    tg.onEvent('themeChanged', applyTelegramTheme);
-                }
+                tg.onEvent('themeChanged', applyTelegramTheme);
 
                 // Обработчик для ссылки на /start
                 const startLink = document.getElementById('start-link');
